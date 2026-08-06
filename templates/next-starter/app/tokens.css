@@ -1,0 +1,90 @@
+/* ============================================================================
+   TOKENS — the single source of truth for this site.
+   ----------------------------------------------------------------------------
+   Rule (blueprint §7 + §9): a component may only reference tokens defined here.
+   If you are about to write a raw hex, a raw pixel value, or a one-off shadow,
+   STOP — that means a token is missing, not that the component is special.
+   Add the token here, then use it.
+
+   This is a Tailwind v4 `@theme` block, so every token below is BOTH:
+     - a utility class   → --color-accent  becomes  bg-accent / text-accent
+     - a CSS variable    → var(--color-accent)
+   One declaration, two ways to use it. No second config file to drift from.
+
+   Replace every value below with the real values from the Figma frame (Path A)
+   or the locked design decisions (Path B). The comments tell you the job each
+   token does — keep the jobs, change the values.
+   ========================================================================== */
+
+@theme {
+  /* --- Color: one canvas, one ink, one accent (blueprint §3) --------------- */
+  --color-paper: #fafaf8; /* the canvas — warm off-white, never #FFFFFF */
+  --color-ink: #16181d; /* primary text — softened near-black, never #000 */
+  --color-accent: #2f6fed; /* THE accent — rationed, used only for moments */
+  --color-accent-hover: #2560d8; /* accent, hover state */
+  --color-accent-subtle: #eaf0fe; /* accent, 8% tint for fills and chips */
+  --color-surface-dark: #0e0f12; /* inverted sections */
+  --color-muted: #6b6f7a; /* secondary text */
+  --color-hairline: #e6e5e0; /* 1px borders on paper */
+  --color-hairline-dark: rgba(255, 255, 255, 0.1); /* 1px borders on dark */
+
+  /* --- Spacing: the 8-point scale (blueprint §2) --------------------------- */
+  /* Tailwind derives the whole scale from this one number.
+     Use ONLY p-1 p-2 p-3 p-4 p-6 p-8 (= 8 16 24 32 48 64). Nothing between. */
+  --spacing: 8px;
+
+  /* --- Type: two families, two jobs (blueprint §4) ------------------------- */
+  --font-display: var(--font-display-src), Georgia, serif;
+  --font-body: var(--font-body-src), system-ui, sans-serif;
+
+  /* Fixed type scale — no ad-hoc sizes */
+  --text-display: 4.5rem;
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-h1: 3rem;
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: 2rem;
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.015em;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.55;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.09em;
+
+  /* --- Radii: one family, applied by role (blueprint §5) ------------------- */
+  --radius-sm: 8px; /* inputs, chips */
+  --radius-md: 12px; /* cards */
+  --radius-lg: 16px; /* panels */
+  --radius-xl: 24px; /* the CTA, hero surfaces */
+  --radius-pill: 999px; /* anything that should feel human */
+
+  /* --- Shadows: a vocabulary of four, not infinite guesses (blueprint §6) -- */
+  --shadow-sm: 0 1px 2px rgba(16, 18, 29, 0.06);
+  --shadow-md: 0 8px 24px rgba(16, 18, 29, 0.1);
+  --shadow-lg: 0 20px 50px rgba(16, 18, 29, 0.16);
+  --shadow-glow: 0 0 30px rgba(47, 111, 237, 0.3); /* ONE hero moment only */
+
+  /* --- Motion: one signature curve, two duration bands (blueprint §8) ------ */
+  --ease-signature: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-ui: 400ms; /* hovers, presses, state changes */
+  --duration-entrance: 1200ms; /* reveals, page-load choreography */
+
+  /* --- Layout ------------------------------------------------------------- */
+  --container-page: 1200px;
+}
+
+/* Blueprint-named aliases. These DERIVE from the tokens above — they are not a
+   second source of truth. They exist so raw CSS reads the way the blueprint
+   writes it (`var(--ink)` rather than `var(--color-ink)`). */
+:root {
+  --ink: var(--color-ink);
+  --paper: var(--color-paper);
+  --accent: var(--color-accent);
+  --hairline: var(--color-hairline);
+  --dur-ui: var(--duration-ui);
+  --dur-entrance: var(--duration-entrance);
+}
