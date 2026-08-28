@@ -1,0 +1,128 @@
+/* ============================================================================
+   TOKENS — the single source of truth for bedfordviewbandb.com
+   ----------------------------------------------------------------------------
+   Rule (blueprint §7 + §9): a component may only reference tokens defined here.
+   If you are about to write a raw hex, a raw pixel value, or a one-off shadow,
+   STOP — that means a token is missing, not that the component is special.
+   Add the token here, then use it.
+
+   Derived from the client's printed identity: a sage watercolour wash, a black
+   engraved display letter, gold divider rules, and botanical florals. The sage
+   became the surface, the near-black became the ink, the gold became the ONE
+   accent. The florals are honoured as a motif (the arch, the botanical rule),
+   not as a second accent — see TOKENS.md.
+
+   Tailwind v4 `@theme`, so every token is BOTH a utility class and a CSS var.
+   One declaration, two ways to use it. No second config file to drift from.
+   ========================================================================== */
+
+@theme {
+  /* --- Color: one canvas, one ink, one accent (blueprint §3) --------------- */
+
+  /* Canvas — warm ivory, never #FFFFFF. The page runs a slow vertical
+     gradient from paper to paper-deep so the canvas has depth, not flatness. */
+  --color-paper: #fbfaf6;
+  --color-paper-deep: #f2efe6;
+
+  /* The one secondary surface — the card's watercolour wash. A surface, not
+     an accent: alternating bands use it to break the page without new colour. */
+  --color-sage: #e4eae0;
+
+  /* Ink — near-black carrying a trace of the brand's botanical green. */
+  --color-ink: #1b2620; /* headings, body                     14.95:1 on paper */
+  --color-ink-soft: #2c3a32; /* secondary headings            11.43:1 on paper */
+  --color-muted: #5b6960; /* captions, labels, supporting copy  ≥4.7:1 on all
+                             three light surfaces — verified, do not lighten */
+
+  /* THE accent — antique brass, from the card's divider rules. Rationed:
+     links, the primary action, the focus ring, one glow. Never a surface. */
+  --color-accent: #a67c3d; /* rest — large text, icons, rules, fills */
+  --color-accent-hover: #bf9251; /* hover, and accent TEXT on dark  5.87:1 */
+  --color-accent-deep: #855f28; /* pressed, and accent TEXT on paper 5.49:1 */
+  --color-accent-subtle: #f3ece0; /* 8% tint for chips and quiet fills */
+
+  /* The one dark surface — deep forest, never pure black (knowledge/design). */
+  --color-surface-dark: #16211b;
+  --color-muted-dark: #9baa9e; /* supporting copy on dark          6.81:1 */
+
+  /* Hairlines — low-alpha ink so an edge sits IN the surface, not on it. */
+  --color-hairline: #e2dfd5;
+  --color-hairline-dark: rgba(255, 255, 255, 0.12);
+
+  /* Scrims — the only way image-backed sections get readable text. */
+  --color-scrim-strong: rgba(16, 26, 20, 0.74);
+  --color-scrim-soft: rgba(16, 26, 20, 0.12);
+
+  /* --- Spacing: the 8-point scale (blueprint §2) --------------------------- */
+  /* Tailwind derives the whole scale from this one number.
+     Use ONLY 1 2 3 4 6 8 12 16 (= 8 16 24 32 48 64 96 128). Nothing between. */
+  --spacing: 8px;
+
+  /* --- Type: two families, two jobs (blueprint §4) ------------------------- */
+  /* Cormorant Garamond carries the engraved-serif voice of the printed card
+     (its italic stands in for the script wordmark — a third family would
+     break the two-font rule). Inter carries every word a guest has to read. */
+  --font-display: var(--font-display-src), "Iowan Old Style", Georgia, serif;
+  --font-body: var(--font-body-src), system-ui, -apple-system, sans-serif;
+
+  /* Fixed type scale — no ad-hoc sizes. Line-height tightens as size grows;
+     tracking moves opposite to size. */
+  --text-display: clamp(2.75rem, 6.5vw, 5.75rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: clamp(2.25rem, 4.5vw, 3.5rem);
+  --text-h1--line-height: 1.06;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h2: clamp(1.75rem, 3vw, 2.5rem);
+  --text-h2--line-height: 1.14;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.3;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.6;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.7;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.6;
+  --text-label: 0.75rem; /* UPPERCASE eyebrows and buttons only */
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.16em;
+
+  /* --- Radii: one family, applied by role (blueprint §5) ------------------- */
+  --radius-sm: 8px; /* inputs, chips */
+  --radius-md: 12px; /* cards */
+  --radius-lg: 16px; /* panels, media blocks */
+  --radius-xl: 24px; /* the CTA, hero surfaces */
+  --radius-pill: 999px; /* anything that should feel human */
+  /* The signature shape: a garden-door arch on suite imagery. Same family —
+     the foot of the arch is radius-lg, so it belongs to the set. */
+  --radius-arch: 16rem 16rem 16px 16px;
+
+  /* --- Shadows: a vocabulary of four (blueprint §6) ------------------------ */
+  /* Tinted toward the ink, never pure black — pure black reads colder, cheaper. */
+  --shadow-sm: 0 1px 2px rgba(27, 38, 32, 0.06);
+  --shadow-md: 0 8px 24px rgba(27, 38, 32, 0.1);
+  --shadow-lg: 0 20px 50px rgba(27, 38, 32, 0.16);
+  --shadow-glow: 0 0 40px rgba(166, 124, 61, 0.28); /* ONE moment per view */
+
+  /* --- Motion: one signature curve, two duration bands (blueprint §8) ------ */
+  --ease-signature: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-ui: 400ms; /* hovers, presses, state changes */
+  --duration-entrance: 1200ms; /* reveals, page-load choreography */
+
+  /* --- Layout ------------------------------------------------------------- */
+  --container-page: 1200px;
+  --container-prose: 68ch; /* max measure — 45–75 chars (knowledge/design) */
+}
+
+/* Blueprint-named aliases. These DERIVE from the tokens above — they are not a
+   second source of truth. They exist so raw CSS reads the way the blueprint
+   writes it (`var(--ink)` rather than `var(--color-ink)`). */
+:root {
+  --ink: var(--color-ink);
+  --paper: var(--color-paper);
+  --accent: var(--color-accent);
+  --hairline: var(--color-hairline);
+  --dur-ui: var(--duration-ui);
+  --dur-entrance: var(--duration-entrance);
+}
