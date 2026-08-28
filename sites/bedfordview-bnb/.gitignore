@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+build/
+.env*
+!.env.example
+.vercel
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+
+# Generated single-file preview snapshot (see README) — a build output,
+# not source. Regenerate it rather than committing 1.7MB of inlined fonts.
+preview/

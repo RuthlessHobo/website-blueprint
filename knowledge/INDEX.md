@@ -14,6 +14,7 @@ _Color, type, spacing, layout, hierarchy._
 - [Ration the accent color](design/ration-the-accent.md) — a second accent halves the power of the first
 - [Optical alignment beats mathematical alignment](design/optical-alignment.md) — icons in buttons need 1–2px of manual offset to look centered
 - [Set a max measure on body text](design/max-measure.md) — 45–75 characters per line; beyond that comprehension drops
+- [Force lining figures on numbers that matter](design/lining-figures-for-numbers-that-matter.md) — display serifs default to old-style figures and quietly render "10% off" as "ıo% off"
 
 ## Motion
 
@@ -29,6 +30,7 @@ _Component patterns, states, accessibility, forms._
 
 - [Define all five states before shipping a component](craft/all-five-states.md) — default, hover, focus-visible, active, disabled — plus loading and empty where they apply
 - [Never remove focus outlines — replace them](craft/focus-visible-not-outline-none.md) — `outline: none` without a replacement locks out keyboard users
+- [Scroll reveals need a no-JavaScript path](craft/scroll-reveals-need-a-noscript-path.md) — `whileInView` bakes opacity:0 into the SSR HTML, so a failed bundle ships a blank page
 
 ## Performance
 
