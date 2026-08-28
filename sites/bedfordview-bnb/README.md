@@ -123,6 +123,50 @@ scripts/
 
 ## Deploying
 
-Vercel auto-detects Next.js; no configuration needed. Point `bedfordviewbandb.com`
-at it with an A record to `76.76.21.21` for the root and a CNAME for `www` —
-that way round, not the reverse.
+Every route is prerendered, so this deploys as a plain static site — no server,
+no runtime, free tier everywhere.
+
+```bash
+npm run build:static     # → out/
+```
+
+### Cloudflare Pages (recommended)
+
+**Via the dashboard, connected to GitHub** — Workers & Pages → Create → Pages →
+Connect to Git → pick this repo, then:
+
+| Setting | Value |
+| --- | --- |
+| Production branch | your branch |
+| Framework preset | Next.js (Static HTML Export) |
+| Build command | `npm run build:static` |
+| Build output directory | `out` |
+| Root directory | `sites/bedfordview-bnb` |
+
+The root directory is the one people miss — this project is a subdirectory of a
+larger repo, and without it the build runs in the wrong place and fails.
+
+`.node-version` pins the toolchain, and `public/_headers` sets caching and
+security headers, so there is nothing else to configure.
+
+**Or from your machine:**
+
+```bash
+npm run build:static
+npx wrangler pages deploy out --project-name bedfordview-bnb
+```
+
+### Custom domain
+
+Add `bedfordviewbandb.com` under the Pages project's **Custom domains** tab. If
+the domain is already on Cloudflare, DNS is written for you; if not, Cloudflare
+gives you the CNAME to add at the current registrar.
+
+### A note on images after launch
+
+Static export turns off Next's image optimiser (`images.unoptimized`). That
+costs nothing while the photography is remote placeholder media, but once real
+photographs are in `public/media/` you should either pre-size them before
+committing, or drop the static export and deploy through
+`@opennextjs/cloudflare` so the optimiser runs. Full-resolution originals served
+unoptimised will hurt on a South African mobile connection.
